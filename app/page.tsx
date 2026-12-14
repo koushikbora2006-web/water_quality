@@ -16,8 +16,17 @@ import { getDashboardData } from "@/lib/api";
 function DashboardSkeleton() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="h-16 w-full border-b border-border bg-card" />
       <main className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6">
+        <div className="mb-1 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Skeleton className="size-8.5 rounded-full" />
+            <Skeleton className="h-6 w-48 rounded-lg sm:w-56" />
+          </div>
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-9 w-36 rounded-full" />
+            <Skeleton className="size-9 rounded-full" />
+          </div>
+        </div>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[30fr_70fr]">
           <Skeleton className="min-h-[420px] rounded-2xl lg:h-full" />
           <div className="flex flex-col gap-4">
@@ -54,12 +63,11 @@ async function DashboardContent() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header
-        location={data.location}
-        availableLocations={data.availableLocations}
-      />
-
       <main className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6">
+        <Header
+          location={data.location}
+          availableLocations={data.availableLocations}
+        />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[30fr_70fr]">
           <div className="lg:h-full">
             <TankCard tank={data.tankStatus} />
