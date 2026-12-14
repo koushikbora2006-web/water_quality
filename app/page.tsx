@@ -22,10 +22,7 @@ function DashboardSkeleton() {
             <Skeleton className="size-8.5 rounded-full" />
             <Skeleton className="h-6 w-48 rounded-lg sm:w-56" />
           </div>
-          <div className="flex items-center gap-3">
-            <Skeleton className="h-9 w-36 rounded-full" />
-            <Skeleton className="size-9 rounded-full" />
-          </div>
+          <Skeleton className="h-9 w-36 rounded-full" />
         </div>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[30fr_70fr]">
           <Skeleton className="min-h-[420px] rounded-2xl lg:h-full" />

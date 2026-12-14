@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Droplet, MapPin, User } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Droplet, MapPin } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -30,37 +29,29 @@ export function Header({ location, availableLocations }: HeaderProps) {
         </h1>
       </div>
 
-      <div className="flex items-center gap-3">
-        <Select
-          value={selectedLocation}
-          onValueChange={(value) => {
-            if (value) {
-              setSelectedLocation(value);
-            }
-          }}
+      <Select
+        value={selectedLocation}
+        onValueChange={(value) => {
+          if (value) {
+            setSelectedLocation(value);
+          }
+        }}
+      >
+        <SelectTrigger
+          aria-label="Select campus location"
+          className="h-9 rounded-full border-border bg-card px-3.5 text-sm font-medium text-foreground shadow-xs hover:bg-secondary/60"
         >
-          <SelectTrigger
-            aria-label="Select campus location"
-            className="h-9 rounded-full border-border bg-card px-3.5 text-sm font-medium text-foreground shadow-xs hover:bg-secondary/60"
-          >
-            <MapPin className="size-4 text-muted-foreground" />
-            <SelectValue placeholder="Select location" />
-          </SelectTrigger>
-          <SelectContent align="end" alignItemWithTrigger={false}>
-            {availableLocations.map((loc) => (
-              <SelectItem key={loc} value={loc}>
-                {loc}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Avatar className="size-9 after:border-primary/15">
-          <AvatarFallback className="bg-primary-soft text-primary">
-            <User className="size-4.5 fill-primary/85 text-primary" />
-          </AvatarFallback>
-        </Avatar>
-      </div>
+          <MapPin className="size-4 text-muted-foreground" />
+          <SelectValue placeholder="Select location" />
+        </SelectTrigger>
+        <SelectContent align="end" alignItemWithTrigger={false}>
+          {availableLocations.map((loc) => (
+            <SelectItem key={loc} value={loc}>
+              {loc}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </header>
   );
 }
