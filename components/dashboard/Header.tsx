@@ -1,57 +1,43 @@
-"use client";
-
-import * as React from "react";
-import { Droplet, MapPin } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import Image from "next/image";
+import { Droplet } from "lucide-react";
 
 interface HeaderProps {
-  location: string;
-  availableLocations: string[];
+  location?: string;
+  availableLocations?: string[];
 }
 
-export function Header({ location, availableLocations }: HeaderProps) {
-  const [selectedLocation, setSelectedLocation] = React.useState(location);
+export function Header(_props: HeaderProps) {
+  void _props;
 
   return (
-    <header className="mb-1 flex items-center justify-between gap-4">
+    <header className="mb-1 flex items-center justify-between gap-3 sm:gap-4">
       <div className="flex items-center gap-3">
         <div className="flex size-8.5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs">
           <Droplet className="size-4.5 fill-current" />
         </div>
-        <h1 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
+        <h1 className="text-base font-bold tracking-tight text-foreground sm:text-xl">
           Water Tank Monitoring
         </h1>
       </div>
 
-      <Select
-        value={selectedLocation}
-        onValueChange={(value) => {
-          if (value) {
-            setSelectedLocation(value);
-          }
-        }}
-      >
-        <SelectTrigger
-          aria-label="Select campus location"
-          className="h-9 rounded-full border-border bg-card px-3.5 text-sm font-medium text-foreground shadow-xs hover:bg-secondary/60"
-        >
-          <MapPin className="size-4 text-muted-foreground" />
-          <SelectValue placeholder="Select location" />
-        </SelectTrigger>
-        <SelectContent align="end" alignItemWithTrigger={false}>
-          {availableLocations.map((loc) => (
-            <SelectItem key={loc} value={loc}>
-              {loc}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <div className="flex shrink-0 items-center gap-2.5 sm:gap-4 dark:rounded-xl dark:bg-white/95 dark:px-2.5 dark:py-1">
+        <Image
+          src="/images/kiet-logo.png"
+          alt="KIET"
+          width={1024}
+          height={380}
+          priority
+          className="h-6 w-auto object-contain sm:h-8"
+        />
+        <Image
+          src="/images/kiet-smart-city-lab.png"
+          alt="KIET Smart City Lab"
+          width={1024}
+          height={835}
+          priority
+          className="h-9 w-auto object-contain sm:h-12"
+        />
+      </div>
     </header>
   );
 }

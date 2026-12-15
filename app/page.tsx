@@ -17,12 +17,15 @@ function DashboardSkeleton() {
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-6">
-        <div className="mb-1 flex items-center justify-between gap-4">
+        <div className="mb-1 flex items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
             <Skeleton className="size-8.5 rounded-full" />
-            <Skeleton className="h-6 w-48 rounded-lg sm:w-56" />
+            <Skeleton className="h-6 w-44 rounded-lg sm:w-56" />
           </div>
-          <Skeleton className="h-9 w-36 rounded-full" />
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-4">
+            <Skeleton className="h-6 w-16 rounded-md sm:h-8 sm:w-22" />
+            <Skeleton className="h-9 w-11 rounded-md sm:h-12 sm:w-14" />
+          </div>
         </div>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[30fr_70fr]">
           <Skeleton className="min-h-[420px] rounded-2xl lg:h-full" />
